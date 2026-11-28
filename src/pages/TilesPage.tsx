@@ -47,8 +47,9 @@ export const TilesPage: FC = () => {
       {error && <Alert variant="danger" className="py-2">{error}</Alert>}
       {loading && <div className="loader"><Spinner animation="border" variant="primary" /></div>}
       {!loading && !error && !list.length && <p className="tiles-empty">Ничего не найдено на выбранный год.</p>}
+      {/* колонки: телефон — 2, планшет (≥768px) — 3, ПК (≥1200px) — 4 */}
       {!loading && !!list.length && (
-        <Row xs={2} className="g-2">
+        <Row xs={2} md={3} xl={4} className="g-2 g-md-3">
           {list.map((v) => (
             <Col key={v.id}>
               <AttackVectorCard

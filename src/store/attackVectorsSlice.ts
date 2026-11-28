@@ -4,6 +4,7 @@ import { api } from '../api'
 import type { AttackVector } from '../modules/types'
 import { listFromMock } from '../modules/mock'
 import { errorMessage, isServiceDown } from '../modules/errors'
+import { IS_PAGES } from '../modules/env'
 import { logout } from './userSlice'
 import type { RootState } from './index'
 
@@ -35,6 +36,8 @@ export const getAttackVectorsList = createAsyncThunk<
 >('attackVectors/getList', async (_, { getState, rejectWithValue }) => {
   const { attackVectors, user } = getState()
   const year = yearOf(attackVectors.filterYear)
+  // GitHub Pages: веб-сервиса нет — сразу mock
+  if (IS_PAGES) return { list: listFromMock(year), isMock: true }
   try {
     const { data } = await api.attackVectors.list(year ? { discovered_year: String(year) } : undefined)
     return { list: data, isMock: false }

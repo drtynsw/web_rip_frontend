@@ -4,6 +4,7 @@ import type { AttackVector } from '../modules/types'
 import { feedFromMock } from '../modules/mock'
 import { errorMessage, httpStatus, isServiceDown } from '../modules/errors'
 import { toggleLike } from './attackVectorsSlice'
+import { IS_PAGES } from '../modules/env'
 import type { RootState } from './index'
 
 // Лента: текущий вектор атаки, признак последней, загрузка
@@ -30,6 +31,7 @@ type ThunkConfig = { state: RootState; rejectValue: string }
 
 // GET /api/attack_vectors/feed?id=&next= ; 404 — вектора атаки нет (null)
 const loadFeed = async (id: number | undefined, next: boolean, isGuest: boolean): Promise<FeedResult> => {
+  if (IS_PAGES) return { vector: feedFromMock(id, next), isMock: true }
   try {
     const { data } = await api.attackVectors.feed({
       ...(id ? { id: String(id) } : {}),

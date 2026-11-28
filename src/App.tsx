@@ -5,10 +5,12 @@ import { TilesPage } from './pages/TilesPage'
 import { FeedPage } from './pages/FeedPage'
 import { AddPage } from './pages/AddPage'
 import { LoginPage } from './pages/LoginPage'
+import { BASE_URL } from './modules/env'
 
 function App() {
   return (
-    <BrowserRouter>
+    // basename: '/' локально, '/web_rip_frontend/' на GitHub Pages
+    <BrowserRouter basename={BASE_URL}>
       <Routes>
         <Route element={<AppLayout />}>
           <Route path={ROUTES.TILES} element={<TilesPage />} />

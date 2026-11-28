@@ -6,6 +6,7 @@ import { ROUTES, ROUTE_LABELS } from '../Routes'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { logout } from '../store/userSlice'
 import { logout as logoutRequest } from '../modules/authApi'
+import { IS_PAGES } from '../modules/env'
 
 export const TabBar: FC = () => {
   const { pathname } = useLocation()
@@ -48,6 +49,10 @@ export const TabBar: FC = () => {
           <span className="tab-icon">{loggingOut ? <Spinner size="sm" animation="border" /> : '⏻'}</span>
           Выход
           <span className="tab-user">{username}</span>
+        </Nav.Link>
+      ) : IS_PAGES ? (
+        <Nav.Link disabled className="tabbar-item tabbar-login" title="На GitHub Pages только демо-данные">
+          <span className="tab-icon">⎆</span>{ROUTE_LABELS.LOGIN}
         </Nav.Link>
       ) : (
         <Nav.Link as={Link} to={ROUTES.LOGIN} active={pathname === ROUTES.LOGIN} className="tabbar-item tabbar-login">
