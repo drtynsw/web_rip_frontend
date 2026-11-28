@@ -7,18 +7,18 @@ import { errorMessage, isServiceDown } from '../modules/errors'
 import { logout } from './userSlice'
 import type { RootState } from './index'
 
-// Плитка услуг: фильтр по дате фиксации, список, загрузка, удаление и лайки
+// Плитка векторов атак: фильтр по году фиксации, список, загрузка, удаление и лайки
 interface AttackVectorsState {
-  filterDate: string            // значение календаря, ГГГГ-ММ-ДД (используется год)
+  filterYear: string            // год первой массовой фиксации (discovered_year)
   list: AttackVector[]
   loading: boolean
   isMock: boolean               // список взят из mock (бэкенд недоступен, режим гостя)
-  pendingIds: number[]          // услуги, для которых идёт удаление/лайк — кнопки блокируются
+  pendingIds: number[]          // векторы атак, для которых идёт удаление/лайк — кнопки блокируются
   error: string | null
 }
 
 const initialState: AttackVectorsState = {
-  filterDate: '',
+  filterYear: '',
   list: [],
   loading: false,
   isMock: false,
@@ -26,7 +26,7 @@ const initialState: AttackVectorsState = {
   error: null,
 }
 
-const yearOf = (date: string): number | undefined => (date ? Number(date.slice(0, 4)) : undefined)
+const yearOf = (value: string): number | undefined => (value ? Number(value) : undefined)
 
 export const getAttackVectorsList = createAsyncThunk<
   { list: AttackVector[]; isMock: boolean },
@@ -34,7 +34,7 @@ export const getAttackVectorsList = createAsyncThunk<
   { state: RootState; rejectValue: string }
 >('attackVectors/getList', async (_, { getState, rejectWithValue }) => {
   const { attackVectors, user } = getState()
-  const year = yearOf(attackVectors.filterDate)
+  const year = yearOf(attackVectors.filterYear)
   try {
     const { data } = await api.attackVectors.list(year ? { discovered_year: String(year) } : undefined)
     return { list: data, isMock: false }
@@ -57,7 +57,7 @@ export const deleteAttackVector = createAsyncThunk<number, number, { rejectValue
   },
 )
 
-// Лайк ставит/снимает текущий пользователь; ответ — обновлённая услуга (его слушает и лента)
+// Лайк ставит/снимает текущий пользователь; ответ — обновлённый вектор атаки (его слушает и лента)
 export const toggleLike = createAsyncThunk<AttackVector, AttackVector, { rejectValue: string }>(
   'attackVectors/toggleLike',
   async (vector, { rejectWithValue }) => {
@@ -78,11 +78,11 @@ const attackVectorsSlice = createSlice({
   name: 'attackVectors',
   initialState,
   reducers: {
-    setFilterDate(state, { payload }: PayloadAction<string>) {
-      state.filterDate = payload
+    setFilterYear(state, { payload }: PayloadAction<string>) {
+      state.filterYear = payload
     },
     resetFilter(state) {
-      state.filterDate = ''
+      state.filterYear = ''
     },
   },
   extraReducers: (builder) => {
@@ -127,11 +127,11 @@ const attackVectorsSlice = createSlice({
       })
       // При выходе фильтр сбрасывается
       .addCase(logout, (state) => {
-        state.filterDate = ''
+        state.filterYear = ''
         state.error = null
       })
   },
 })
 
-export const { setFilterDate, resetFilter } = attackVectorsSlice.actions
+export const { setFilterYear, resetFilter } = attackVectorsSlice.actions
 export default attackVectorsSlice.reducer

@@ -5,7 +5,7 @@ import type { AttackVector } from '../modules/types'
 import { errorMessage, httpStatus } from '../modules/errors'
 import { logout } from './userSlice'
 
-// Добавление услуги: шаг 1 — черновик (название + файлы), шаг 2 — публикация
+// Добавление вектора атаки: шаг 1 — черновик (название + файлы), шаг 2 — публикация
 interface DraftState {
   draft: AttackVector | null
   loading: boolean
@@ -78,17 +78,6 @@ export const publishDraft = createAsyncThunk<AttackVector, PublishRequest, Thunk
   },
 )
 
-export const deleteDraft = createAsyncThunk<void, number, ThunkConfig>(
-  'draft/delete',
-  async (id, { rejectWithValue }) => {
-    try {
-      await api.attackVectors.remove(id)
-    } catch (e) {
-      return rejectWithValue(errorMessage(e))
-    }
-  },
-)
-
 const draftSlice = createSlice({
   name: 'draft',
   initialState,
@@ -118,9 +107,6 @@ const draftSlice = createSlice({
       .addCase(publishDraft.pending, pending)
       .addCase(publishDraft.fulfilled, () => initialState)
       .addCase(publishDraft.rejected, rejected)
-      .addCase(deleteDraft.pending, pending)
-      .addCase(deleteDraft.fulfilled, () => initialState)
-      .addCase(deleteDraft.rejected, rejected)
       .addCase(logout, () => initialState)
   },
 })

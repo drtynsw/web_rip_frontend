@@ -6,8 +6,8 @@ import { DEFAULT_IMAGE, imageOrDefault } from '../modules/media'
 interface Props {
   vector: AttackVector
   onClick: (id: number) => void
-  canAct: boolean                       // авторизованный пользователь: лайк и удаление своей услуги
-  pending: boolean                      // идёт запрос по этой услуге — кнопки заблокированы
+  canAct: boolean                       // авторизованный пользователь: лайк и удаление своего вектора атаки
+  pending: boolean                      // идёт запрос по этому вектору атаки — кнопки заблокированы
   onLike: (vector: AttackVector) => void
   onDelete: (vector: AttackVector) => void
 }
@@ -28,6 +28,7 @@ export const AttackVectorCard: FC<Props> = ({ vector, onClick, canAct, pending, 
       </div>
       <Card.Body className="tile-info">
         <Card.Title className="tile-title">{vector.title}</Card.Title>
+        <div className="tile-year">Год фиксации: {vector.discovered_year}</div>
         <div className="tile-actions">
           {canAct ? (
             <button

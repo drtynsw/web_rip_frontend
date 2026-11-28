@@ -21,9 +21,9 @@
 | Слайс | Поля | Actions / thunk |
 |---|---|---|
 | `user` | `username`, `isAuthenticated` | `setUser`, `logout` (вручную после axios) |
-| `attackVectors` | `filterDate` (фильтр), `list`, `loading`, `isMock`, `pendingIds`, `error` | `setFilterDate`, `resetFilter`; thunk `getAttackVectorsList`, `deleteAttackVector`, `toggleLike`; при `logout` фильтр сбрасывается |
+| `attackVectors` | `filterYear` (фильтр по году), `list`, `loading`, `isMock`, `pendingIds`, `error` | `setFilterYear`, `resetFilter`; thunk `getAttackVectorsList`, `deleteAttackVector`, `toggleLike`; при `logout` фильтр сбрасывается |
 | `feed` | `current`, `loading`, `nextLoading`, `isLast`, `isMock`, `error` | thunk `getFeedItem`, `getNextFeedItem`; слушает `toggleLike` |
-| `draft` | `draft`, `loading`, `error` | thunk `getDraft`, `createDraft`, `publishDraft`, `deleteDraft`; при `logout` сбрасывается |
+| `draft` | `draft`, `loading`, `error` | thunk `getDraft`, `createDraft`, `publishDraft`; при `logout` сбрасывается |
 
 `configureStore` подключает `redux-thunk` middleware и Redux DevTools. После F5 состояние возвращается к гостю, cookie `sessionId` остаётся в браузере.
 
@@ -43,7 +43,7 @@
 | Элемент | Тип | Что делает |
 |---|---|---|
 | Заголовок «Векторы атак» | текст | метка «демо-данные», если список из `mock` |
-| Календарь (дата) | поле `date` | выбор года первой массовой фиксации; значение хранится в Redux (`filterDate`) |
+| Год | поле `number` | год первой массовой фиксации; значение хранится в Redux (`filterYear`) |
 | «Найти» | кнопка | `GET /api/attack_vectors?discovered_year=ГГГГ`; при недоступном сервисе у гостя — фильтр `mock`; во время запроса — анимация, кнопка заблокирована |
 | «×» | кнопка | сбрасывает фильтр и обновляет список |
 | Карточка | `Card` | изображение из MinIO (или по умолчанию), название; нажатие — лента `/feed/:id` |
@@ -68,7 +68,6 @@
 | «Далее» | кнопка | `POST /api/attack_vectors` (`multipart/form-data`) — создаёт черновик; если черновик уже есть, открывается он |
 | Краткая характеристика, базовая опасность (1–10), год фиксации | текст и два числа | шаг 2 |
 | «Опубликовать» | кнопка | `PUT /api/attack_vectors/draft/publish`, переход в ленту на новую услугу |
-| «Удалить черновик» | кнопка | `DELETE /api/attack_vectors/:id` |
 
 ### Страница «Вход» — `/login`
 

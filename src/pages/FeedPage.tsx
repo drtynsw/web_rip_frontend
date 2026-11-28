@@ -42,7 +42,7 @@ export const FeedPage: FC = () => {
 
   if (loading) return <div className="loader full"><Spinner animation="border" variant="primary" /></div>
   if (error && !vector) return <div className="feed-empty">{error}</div>
-  if (!vector) return <div className="feed-empty">Услуга не найдена или не опубликована.</div>
+  if (!vector) return <div className="feed-empty">Вектор атаки не найден или не опубликован.</div>
 
   const canLike = isAuthenticated && !isMock
 
@@ -83,12 +83,12 @@ export const FeedPage: FC = () => {
             ) : (
               <div className="like-badge"><span className="heart">♥</span>{vector.likes_count}</div>
             )}
-            <Button className="next-btn" onClick={handleNext} disabled={isLast || nextLoading} title="Следующая услуга">
+            <Button className="next-btn" onClick={handleNext} disabled={isLast || nextLoading} title="Следующий вектор атаки">
               {nextLoading ? <Spinner size="sm" animation="border" /> : '›'}
             </Button>
           </div>
         </div>
-        {isLast && <div className="feed-last">Это последняя услуга в ленте</div>}
+        {isLast && <div className="feed-last">Это последний вектор атаки в ленте</div>}
       </div>
     </div>
   )

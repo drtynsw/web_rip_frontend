@@ -6,7 +6,7 @@ import { errorMessage, httpStatus, isServiceDown } from '../modules/errors'
 import { toggleLike } from './attackVectorsSlice'
 import type { RootState } from './index'
 
-// Лента: текущая услуга, признак последней, загрузка
+// Лента: текущий вектор атаки, признак последней, загрузка
 interface FeedState {
   current: AttackVector | null
   loading: boolean
@@ -28,7 +28,7 @@ const initialState: FeedState = {
 type FeedResult = { vector: AttackVector | null; isMock: boolean }
 type ThunkConfig = { state: RootState; rejectValue: string }
 
-// GET /api/attack_vectors/feed?id=&next= ; 404 — услуги нет (null)
+// GET /api/attack_vectors/feed?id=&next= ; 404 — вектора атаки нет (null)
 const loadFeed = async (id: number | undefined, next: boolean, isGuest: boolean): Promise<FeedResult> => {
   try {
     const { data } = await api.attackVectors.feed({
@@ -104,7 +104,7 @@ const feedSlice = createSlice({
         state.nextLoading = false
         state.error = payload ?? 'Ошибка загрузки'
       })
-      // лайк из ленты обновляет текущую услугу
+      // лайк из ленты обновляет текущий вектор атаки
       .addCase(toggleLike.fulfilled, (state, { payload }) => {
         if (state.current?.id === payload.id) state.current = payload
       })

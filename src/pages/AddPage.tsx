@@ -4,7 +4,7 @@ import { Alert, Button, Form, Spinner } from 'react-bootstrap'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { ROUTES } from '../Routes'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
-import { createDraft, deleteDraft, getDraft, publishDraft } from '../store/draftSlice'
+import { createDraft, getDraft, publishDraft } from '../store/draftSlice'
 import { imageOrDefault } from '../modules/media'
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -44,10 +44,6 @@ export const AddPage: FC = () => {
       discovered_year: Number(year),
     }))
     if (publishDraft.fulfilled.match(result)) navigate(`${ROUTES.FEED}/${result.payload.id}`)
-  }
-
-  const handleDelete = () => {
-    if (draft && window.confirm('Удалить черновик?')) dispatch(deleteDraft(draft.id))
   }
 
   const severityNum = Number(severity)
@@ -101,11 +97,8 @@ export const AddPage: FC = () => {
             <Form.Label>Год первой массовой фиксации</Form.Label>
             <Form.Control type="number" min={1900} max={CURRENT_YEAR} value={year} onChange={(e) => setYear(e.target.value)} required />
           </Form.Group>
-          <Button type="submit" className="w-100 mb-2" disabled={loading || !canPublish}>
+          <Button type="submit" className="w-100" disabled={loading || !canPublish}>
             {loading ? <Spinner size="sm" animation="border" /> : 'Опубликовать'}
-          </Button>
-          <Button variant="outline-danger" className="w-100" onClick={handleDelete} disabled={loading}>
-            Удалить черновик
           </Button>
         </Form>
       )}

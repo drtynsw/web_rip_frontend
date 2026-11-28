@@ -7,14 +7,14 @@ import { YearFilter } from '../components/YearFilter'
 import { ROUTES } from '../Routes'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import {
-  deleteAttackVector, getAttackVectorsList, resetFilter, setFilterDate, toggleLike,
+  deleteAttackVector, getAttackVectorsList, resetFilter, setFilterYear, toggleLike,
 } from '../store/attackVectorsSlice'
 import type { AttackVector } from '../modules/types'
 
 export const TilesPage: FC = () => {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
-  const { filterDate, list, loading, isMock, pendingIds, error } = useAppSelector((state) => state.attackVectors)
+  const { filterYear, list, loading, isMock, pendingIds, error } = useAppSelector((state) => state.attackVectors)
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated)
 
   useEffect(() => {
@@ -37,8 +37,8 @@ export const TilesPage: FC = () => {
         {isMock && <Badge bg="secondary" className="mock-badge">демо-данные</Badge>}
       </h1>
       <YearFilter
-        value={filterDate}
-        onChange={(value) => dispatch(setFilterDate(value))}
+        value={filterYear}
+        onChange={(value) => dispatch(setFilterYear(value))}
         onSearch={handleSearch}
         onReset={handleReset}
         loading={loading}
